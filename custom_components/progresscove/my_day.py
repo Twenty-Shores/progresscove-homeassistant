@@ -21,7 +21,6 @@ from homeassistant.util import dt as dt_util
 
 from .const import ATTR_READ_ONLY, STATUS_COMPLETED
 from .coordinator import ProgressCoveCoordinator
-from .device import account_device
 from .helpers import parse_due, repeats, surfaced, translated_error
 from .names import display_name
 from .pending import complete
@@ -45,7 +44,6 @@ class ProgressCoveMyDayEntity(CoordinatorEntity[ProgressCoveCoordinator], TodoLi
             else TodoListEntityFeature.UPDATE_TODO_ITEM
         )
         self._attr_unique_id = f"{account_id}-my-day"
-        self._attr_device_info = account_device(account_id)
 
     @property
     def todo_items(self) -> list[TodoItem]:

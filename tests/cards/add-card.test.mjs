@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadCard, fakeHass, underDevice } from "./harness.mjs";
+import { loadCard, fakeHass, asPublished } from "./harness.mjs";
 
 const { defined } = await loadCard("progresscove-add-card.js");
 const Card = defined.get("progresscove-add-card");
@@ -159,12 +159,12 @@ test("the editor defaults to the inbox and offers only ProgressCove lists", () =
   assert.deepEqual(picker.selector.entity, { integration: "progresscove", domain: "todo" });
 });
 
-test("the list is named without the device name Home Assistant puts in front", () => {
-  const { states, registry } = underDevice(world());
+test("the list is named without the ProgressCove in front", () => {
+  const states = asPublished(world());
   for (const [entity, expected] of [[INBOX, "Inbox"], [GROCERIES, "Groceries"]]) {
     const instance = new Card();
     instance.setConfig({ entity });
-    instance.hass = fakeHass(states, {}, registry);
+    instance.hass = fakeHass(states);
     assert.equal(instance._input.placeholder, `Add a task to ${expected}`);
   }
 });

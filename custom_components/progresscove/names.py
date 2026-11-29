@@ -7,6 +7,8 @@ and is deliberately free of it.
 
 from __future__ import annotations
 
+BRAND = "ProgressCove"
+
 # Awkward to type on purpose, so a real name is unlikely to contain one.
 PATH_SEPARATOR = " › "
 
@@ -25,3 +27,14 @@ def display_name(name: str | None) -> str:
     if not cleaned.isprintable():
         cleaned = "".join(ch for ch in cleaned if ch.isprintable())
     return " ".join(cleaned.replace("›", "/").split())
+
+
+def entity_name(name: str) -> str:
+    """An entity's name as Home Assistant shows it: `ProgressCove Groceries`.
+
+    Up to 0.9.5 every entity sat on a device named ProgressCove, which Home Assistant put in front
+    of the entity's own name. Entities have no device now, so the name carries it itself: friendly
+    names read as they did, and an entity added later gets an id of the same form, which
+    automations and dashboards are written against.
+    """
+    return f"{BRAND} {name}"

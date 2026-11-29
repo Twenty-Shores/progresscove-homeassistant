@@ -18,9 +18,13 @@ async def test_confirming_the_repair_removes_the_deleted_list(
     assert issue is not None and issue.is_fixable
     assert issue.translation_placeholders == {"names": "Groceries"}
 
+    # The repairs component itself needs a running http server. Its flow manager does not.
     hass.data["repairs"] = {}
     issue_handler.async_setup(hass)
-    await issue_handler.async_process_repairs_platforms(hass)
+    # 2026.2 collects the platforms up front; later releases load each when its first fix flow
+    # starts.
+    if collect := getattr(issue_handler, "async_process_repairs_platforms", None):
+        await collect(hass)
     manager = repairs_flow_manager(hass)
     form = await manager.async_init("progresscove", data={"issue_id": issue_id})
     assert form["step_id"] == "confirm"

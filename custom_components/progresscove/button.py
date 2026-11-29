@@ -18,9 +18,8 @@ from homeassistant.util import dt as dt_util
 
 from .const import ATTR_NODE_ID, CONF_NODE_ID, STATUS_COMPLETED, SUBENTRY_BUTTON
 from .coordinator import ProgressCoveConfigEntry, ProgressCoveCoordinator
-from .device import account_device
 from .helpers import due_date, is_due
-from .names import display_name
+from .names import display_name, entity_name
 from .pending import complete, refuse_if_too_early
 
 
@@ -66,9 +65,8 @@ class ProgressCoveTaskButton(CoordinatorEntity[ProgressCoveCoordinator], ButtonE
         super().__init__(coordinator)
         self._node_id = node_id
         self._attr_unique_id = f"{account_id}-button-{node_id}"
-        self._attr_device_info = account_device(account_id)
         if name := display_name(coordinator.data.by_id.get(node_id, {}).get("name")):
-            self._attr_name = name
+            self._attr_name = entity_name(name)
 
     @property
     def _node(self) -> dict[str, Any]:
@@ -135,5 +133,5 @@ class ProgressCoveTaskButton(CoordinatorEntity[ProgressCoveCoordinator], ButtonE
         # Follow a rename made in the app: the name was read once at construction, so without this
         # the wall button kept whatever it was called on the day it was added.
         if name := display_name(self._node.get("name")):
-            self._attr_name = name
+            self._attr_name = entity_name(name)
         super()._handle_coordinator_update()

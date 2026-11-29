@@ -1,2 +1,4 @@
-# Pinned to the release of pytest-homeassistant-custom-component built from Home Assistant 2026.2.3.
-pytest-homeassistant-custom-component==0.13.316
+# Pinned to the release of pytest-homeassistant-custom-component built from Home Assistant 2026.10.4,
+# the newest it has been built from. Home Assistant 2026.8 gave a device at most one subentry; this
+# run is the one that shows what that changed. Needs Python 3.14.
+pytest-homeassistant-custom-component==0.13.375

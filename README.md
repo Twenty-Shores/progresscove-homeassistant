@@ -129,11 +129,13 @@ nothing in your data.
 Buttons, switches and sensors are added one at a time from the integration card, never
 automatically. One per task would be hundreds of entities nobody asked for.
 
-Every entity sits under one **ProgressCove** service device per account, which is why each entity
-id starts with `progresscove_`. The device and the entities are tied to the account rather than to
-this particular setup, so removing the integration and adding the same account again brings back
-the same entities. An account can be set up once per Home Assistant; adding it a second time is
-refused.
+The entities have no device. Since Home Assistant 2026.8 a device belongs to at most one entry on
+the integration page, and each list, button, switch and sensor is an entry of its own, so one
+device for all of them lost entities and one each would fill the device list with identical
+ProgressCove devices. Every entity's name starts with ProgressCove, which is why each entity id
+starts with `progresscove_`. The entities are tied to the account rather than to this particular setup, so
+removing the integration and adding the same account again brings back the same entities. An account can be set
+up once per Home Assistant; adding it a second time is refused.
 
 ### Button or switch?
 

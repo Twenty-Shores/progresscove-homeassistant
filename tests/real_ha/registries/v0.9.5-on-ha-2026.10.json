@@ -1,0 +1,260 @@
+{
+ "core.device_registry": {
+  "data": {
+   "child_devices": [],
+   "deleted_devices": [],
+   "devices": [
+    {
+     "area_id": null,
+     "composite_device_id": null,
+     "composite_primary_config_entry": null,
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subsensor",
+     "configuration_url": null,
+     "connections": [],
+     "created_at": "2026-11-23T23:16:48.782368+00:00",
+     "disabled_by": null,
+     "entry_type": "service",
+     "has_composite_identifiers": false,
+     "hw_version": null,
+     "id": "8b66e20a0ff39c8589286c50b935c020",
+     "identifiers": [
+      [
+       "progresscove",
+       "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11"
+      ]
+     ],
+     "labels": [],
+     "manufacturer": "Twenty Shores",
+     "model": null,
+     "model_id": null,
+     "modified_at": "2026-11-23T23:16:48.925867+00:00",
+     "name": "ProgressCove",
+     "name_by_user": null,
+     "primary_config_entry": "entry0951",
+     "serial_number": null,
+     "split_at": null,
+     "sw_version": null,
+     "via_device_id": null
+    }
+   ]
+  },
+  "key": "core.device_registry",
+  "minor_version": 4,
+  "version": 3
+ },
+ "core.entity_registry": {
+  "data": {
+   "deleted_entities": [
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subgroceries",
+     "created_at": "2026-11-23T23:16:48.783549+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "todo.progresscove_home_shopping_groceries",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "7e2ec385e209653a19287ffb8780a151",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.806112+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-groceries"
+    },
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subgarden",
+     "created_at": "2026-11-23T23:16:48.812900+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "todo.progresscove_home_garden",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "ccc0ea2fb74ef21835b86135d0bf176d",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.817684+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-garden"
+    },
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": null,
+     "created_at": "2026-11-23T23:16:48.821343+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "todo.progresscove_my_day",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "365ef5be9b977b52455da749770c539f",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.859331+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-my-day"
+    },
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": null,
+     "created_at": "2026-11-23T23:16:48.823354+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "todo.progresscove_inbox",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "3375aa2609388a175590449dd4d67102",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.859417+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11"
+    },
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subbutton",
+     "created_at": "2026-11-23T23:16:48.866214+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "button.progresscove_chores",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "750652a9541ef9440dc06135acc43a85",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.897654+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-button-chores"
+    },
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subswitch",
+     "created_at": "2026-11-23T23:16:48.901687+00:00",
+     "device_class": null,
+     "disabled_by": null,
+     "disabled_by_undefined": false,
+     "entity_id": "switch.progresscove_milk",
+     "hidden_by": null,
+     "hidden_by_undefined": false,
+     "icon": null,
+     "id": "033cbc7e55c675d1c7907c054348b475",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.926104+00:00",
+     "name": null,
+     "options": {},
+     "options_undefined": false,
+     "orphaned_timestamp": null,
+     "platform": "progresscove",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-switch-milk"
+    }
+   ],
+   "entities": [
+    {
+     "aliases": [],
+     "aliases_v2": [
+      null
+     ],
+     "area_id": null,
+     "capabilities": {
+      "state_class": "measurement"
+     },
+     "categories": {},
+     "config_entry_id": "entry0951",
+     "config_subentry_id": "subsensor",
+     "created_at": "2026-11-23T23:16:48.929768+00:00",
+     "device_class": null,
+     "device_id": "8b66e20a0ff39c8589286c50b935c020",
+     "disabled_by": null,
+     "entity_category": null,
+     "entity_id": "sensor.progresscove_shopping",
+     "has_entity_name": true,
+     "hidden_by": null,
+     "icon": null,
+     "id": "9f87403d55cb2a5ef661bbfbc57b7093",
+     "labels": [],
+     "modified_at": "2026-11-23T23:16:48.929985+00:00",
+     "name": null,
+     "object_id_base": "Shopping",
+     "options": {},
+     "original_device_class": null,
+     "original_icon": null,
+     "original_name": "Shopping",
+     "platform": "progresscove",
+     "previous_unique_id": null,
+     "suggested_object_id": null,
+     "supported_features": 0,
+     "translation_key": "progress",
+     "unique_id": "0b9d7a52-55a4-4c3e-9d0f-2f3c1c9e6a11-progress-shopping",
+     "unit_of_measurement": "%"
+    }
+   ],
+   "settings": {
+    "entity_id_parts": null
+   }
+  },
+  "key": "core.entity_registry",
+  "minor_version": 23,
+  "version": 1
+ }
+}

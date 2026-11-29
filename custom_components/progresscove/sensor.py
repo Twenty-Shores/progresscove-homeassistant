@@ -19,8 +19,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import ATTR_NODE_ID, CONF_NODE_ID, STATUS_COMPLETED, SUBENTRY_SENSOR
 from .coordinator import ProgressCoveConfigEntry, ProgressCoveCoordinator
-from .device import account_device
-from .names import display_name
+from .names import display_name, entity_name
 
 
 async def async_setup_entry(
@@ -62,9 +61,8 @@ class ProgressCoveProgressSensor(
         super().__init__(coordinator)
         self._node_id = node_id
         self._attr_unique_id = f"{account_id}-progress-{node_id}"
-        self._attr_device_info = account_device(account_id)
         if name := display_name(coordinator.data.by_id.get(node_id, {}).get("name")):
-            self._attr_name = name
+            self._attr_name = entity_name(name)
 
     @property
     def _children(self) -> list[dict[str, Any]]:
@@ -102,5 +100,5 @@ class ProgressCoveProgressSensor(
     def _handle_coordinator_update(self) -> None:
         node = self.coordinator.data.by_id.get(self._node_id, {})
         if name := display_name(node.get("name")):
-            self._attr_name = name
+            self._attr_name = entity_name(name)
         super()._handle_coordinator_update()

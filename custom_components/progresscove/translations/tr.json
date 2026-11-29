@@ -236,25 +236,25 @@
   "entity": {
     "todo": {
       "my_day": {
-        "name": "Günüm"
+        "name": "ProgressCove Günüm"
       },
       "inbox": {
-        "name": "Gelen kutusu"
+        "name": "ProgressCove Gelen kutusu"
       }
     },
     "button": {
       "task": {
-        "name": "Görev"
+        "name": "ProgressCove Görev"
       }
     },
     "switch": {
       "task": {
-        "name": "Görev"
+        "name": "ProgressCove Görev"
       }
     },
     "sensor": {
       "progress": {
-        "name": "İlerleme"
+        "name": "ProgressCove İlerleme"
       }
     }
   },

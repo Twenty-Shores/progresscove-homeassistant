@@ -443,19 +443,15 @@ function dueLabel(iso) {
     : `${day}, ${when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
 }
 
-/** An entity's own name: its friendly_name without the device name Home Assistant puts in front.
+/** An entity's own name: its friendly_name without the ProgressCove in front.
  *
- *  Every entity of an account sits under one ProgressCove device, so a list's friendly_name reads
+ *  Every entity's name starts with ProgressCove, so a list's friendly_name reads
  *  "ProgressCove Home › Groceries" while the path is what this card shows and matches on. A name
  *  the person set on the entity itself carries no prefix and comes back as it is.
  */
 function ownName(hass, entityId) {
   const friendly = hass?.states?.[entityId]?.attributes?.friendly_name ?? "";
-  const device = hass?.devices?.[hass?.entities?.[entityId]?.device_id];
-  const deviceName = device?.name_by_user || device?.name;
-  return deviceName && friendly.startsWith(`${deviceName} `)
-    ? friendly.slice(deviceName.length + 1)
-    : friendly;
+  return friendly.startsWith("ProgressCove ") ? friendly.slice("ProgressCove ".length) : friendly;
 }
 
 /** Task names are user data and land in innerHTML; escaping is not optional. */

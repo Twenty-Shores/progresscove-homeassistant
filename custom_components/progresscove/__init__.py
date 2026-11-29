@@ -13,6 +13,7 @@ from .const import CONF_DEVICE_ID, CONF_NODE_ID, DOMAIN
 from .coordinator import ProgressCoveConfigEntry, ProgressCoveCoordinator
 from .frontend import async_register_cards, async_register_static_path, async_remove_cards
 from .inbox_issue import clear_issue as clear_inbox_issue
+from .migrate import async_migrate_entry as async_migrate_entry
 from .names import display_name
 from .prune import clear_stale_issues
 from .read_only import clear_issue as clear_read_only_issue

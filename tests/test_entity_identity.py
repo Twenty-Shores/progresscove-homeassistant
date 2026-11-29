@@ -1,4 +1,4 @@
-"""Who an entity belongs to: its unique id, its device, and where its name comes from.
+"""Who an entity belongs to: its unique id, no device, and where its name comes from.
 
 Every id is derived from the account (its inbox id, which is the config entry's unique id), never
 from the config entry's own id, so removing the integration and adding the same account again
@@ -169,16 +169,16 @@ class UniqueIdTest(unittest.TestCase):
 
 
 class DeviceTest(unittest.TestCase):
-    def test_every_entity_sits_under_the_account_service_device(self):
+    def test_no_entity_has_a_device(self):
+        """Since Home Assistant 2026.8 a device has at most one subentry, and the entities of
+        several rows on one device were removed as it moved between them."""
         for entity in _entities():
             with self.subTest(type(entity).__name__):
-                device = entity._attr_device_info
-                self.assertEqual(device["identifiers"], {(const.DOMAIN, ACCOUNT)})
-                self.assertEqual(device["entry_type"], "service")
-                self.assertEqual(device["name"], "ProgressCove")
-                self.assertTrue(device["manufacturer"])
+                self.assertFalse(hasattr(entity, "_attr_device_info"))
+                self.assertIsNone(getattr(entity, "device_info", None))
 
-    def test_entities_name_themselves_under_the_device(self):
+    def test_entities_take_the_name_they_give(self):
+        """With no device there is nothing to put in front, so the name is the whole name."""
         for entity in _entities():
             with self.subTest(type(entity).__name__):
                 self.assertTrue(entity._attr_has_entity_name)
@@ -196,13 +196,13 @@ class NameTest(unittest.TestCase):
 
     def test_a_list_keeps_its_path_as_its_name(self):
         entity = _by_class(_entities())["ProgressCoveTodoListEntity"]
-        self.assertEqual(entity._attr_name, "Home › Shopping")
+        self.assertEqual(entity._attr_name, "ProgressCove Home › Shopping")
 
     def test_a_task_entity_keeps_the_task_name(self):
         for name in ("ProgressCoveTaskButton", "ProgressCoveNodeSwitch",
                      "ProgressCoveProgressSensor"):
             with self.subTest(name):
-                self.assertEqual(_by_class(_entities())[name]._attr_name, "Milk")
+                self.assertEqual(_by_class(_entities())[name]._attr_name, "ProgressCove Milk")
 
     def test_a_task_with_nothing_to_show_falls_back_to_the_translated_name(self):
         entities = _by_class(_entities(node_for_subentries="nameless"))

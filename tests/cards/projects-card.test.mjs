@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadCard, fakeHass, underDevice } from "./harness.mjs";
+import { loadCard, fakeHass, asPublished } from "./harness.mjs";
 
 const { defined } = await loadCard("progresscove-card.js");
 const Card = defined.get("progresscove-card");
@@ -388,10 +388,9 @@ test("a list without the attribute draws its bar as before", () => {
   assert.ok(instance._project(project).includes("pc-bar"));
 });
 
-test("a project is named without the device name Home Assistant puts in front", () => {
-  const { states, registry } = underDevice(STATE);
+test("a project is named without the ProgressCove in front", () => {
   const instance = new Card();
   instance.setConfig({ entities: [LIST] });
-  instance._hass = fakeHass(states, {}, registry);
+  instance._hass = fakeHass(asPublished(STATE));
   assert.equal(instance._items()[0].name, "Shopping");
 });

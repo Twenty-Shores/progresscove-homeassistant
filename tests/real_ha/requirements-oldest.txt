@@ -1,0 +1,4 @@
+# Pinned to the release of pytest-homeassistant-custom-component built from Home Assistant 2026.3.4,
+# the oldest line hacs.json installs on, from before a device had at most one subentry. Needs
+# Python 3.14.
+pytest-homeassistant-custom-component==0.13.320

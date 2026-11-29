@@ -9,6 +9,7 @@ import asyncio
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import enum
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -192,8 +193,14 @@ def fill_shared() -> None:
     fill("homeassistant.helpers.service",
          async_register_platform_entity_service=lambda hass, *args, **kwargs: None)
     fill("homeassistant.components.todo", DOMAIN="todo")
-    fill("homeassistant.helpers.device_registry", DeviceInfo=dict,
-         DeviceEntryType=types.SimpleNamespace(SERVICE="service"))
+    for registry in ("device_registry", "entity_registry"):
+        module = fill(f"homeassistant.helpers.{registry}")
+        if not hasattr(helpers, registry):
+            setattr(helpers, registry, module)
+    # Home Assistant ships attrs; the pytest CI runs this suite with does not. The migration that
+    # uses it runs in tests/real_ha.
+    if "attr" not in sys.modules and importlib.util.find_spec("attr") is None:
+        fill("attr", evolve=lambda instance, **changes: instance)
     util = fill("homeassistant.util")
     house_time = fill("homeassistant.util.dt", get_default_time_zone=lambda: timezone.utc,
                       now=_house_now)

@@ -61,20 +61,25 @@ jobs:
         run: pipx run ruff check .
 
   # Its own job: the suite above stubs Home Assistant's modules, this one runs the integration
-  # inside a real Home Assistant, pinned to the release in tests/real_ha/requirements.txt, so the
-  # two never share a process.
+  # inside a real Home Assistant, so the two never share a process. Once per pin: the newest
+  # Home Assistant the test plugin is built from and the oldest hacs.json installs on, which
+  # behave differently (a device has at most one subentry since 2026.8).
   real-ha:
-    name: tests in Home Assistant
+    name: tests in Home Assistant (${{ matrix.requirements }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        requirements: [requirements.txt, requirements-oldest.txt]
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Install
-        run: pip install -r tests/real_ha/requirements.txt
+        run: pip install -r tests/real_ha/${{ matrix.requirements }}
 
       - name: pytest
         run: python -m pytest tests/real_ha -q

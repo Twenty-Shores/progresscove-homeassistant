@@ -39,10 +39,9 @@ from .const import (
     SUBENTRY_LIST,
 )
 from .coordinator import ProgressCoveConfigEntry, ProgressCoveCoordinator
-from .device import account_device
 from .helpers import due_for_api, parse_due, surfaced
 from .my_day import ProgressCoveMyDayEntity
-from .names import display_name
+from .names import display_name, entity_name
 from .pending import needs_window, send_completion
 from .progress_bar import progress_bar_hidden
 
@@ -110,13 +109,14 @@ class ProgressCoveTodoListEntity(CoordinatorEntity[ProgressCoveCoordinator], Tod
         )
         self._project_id: str = project["id"]
         self._attr_unique_id = f"{account_id}-{self._project_id}"
-        self._attr_device_info = account_device(account_id)
         self._name_after(project)
         self._apply()
 
     def _name_after(self, project: dict[str, Any]) -> None:
         """The full path, so two lists of the same name are tellable apart."""
-        self._attr_name = self.coordinator.data.path_of(project["id"]) or project["name"]
+        self._attr_name = entity_name(
+            self.coordinator.data.path_of(project["id"]) or project["name"]
+        )
 
     @callback
     def _handle_coordinator_update(self) -> None:

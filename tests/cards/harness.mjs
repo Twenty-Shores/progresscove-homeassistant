@@ -82,12 +82,10 @@ export async function loadCard(filename, registry) {
 
 /** A `hass` with just enough of the real shape: states keyed by entity id, and a callService that
  *  records what it was asked for and answers from a script. */
-export function fakeHass(states = {}, responses = {}, { entities = {}, devices = {} } = {}) {
+export function fakeHass(states = {}, responses = {}) {
   const calls = [];
   return {
     states,
-    entities,
-    devices,
     calls,
     async callService(domain, service, data, target) {
       calls.push({ domain, service, data, target });
@@ -99,25 +97,17 @@ export function fakeHass(states = {}, responses = {}, { entities = {}, devices =
   };
 }
 
-/** States as Home Assistant publishes them for entities under the integration's service device.
- *
- *  Every friendly_name carries the device's name in front, and the entity and device registries
- *  say which device that is. `nameByUser` stands for a device the person renamed, whose new name
- *  is then the one in front.
- */
-export function underDevice(states, { name = "ProgressCove", nameByUser = null } = {}) {
-  const shown = nameByUser || name;
-  const prefixed = {};
-  const entities = {};
+/** States as Home Assistant publishes them: every friendly_name starts with ProgressCove, which
+ *  the integration puts in front of each entity's own name. */
+export function asPublished(states) {
+  const published = {};
   for (const [id, state] of Object.entries(states)) {
     const own = state.attributes?.friendly_name;
-    prefixed[id] = own === undefined
+    published[id] = own === undefined
       ? state
-      : { ...state, attributes: { ...state.attributes, friendly_name: `${shown} ${own}` } };
-    entities[id] = { entity_id: id, device_id: "device-1" };
+      : { ...state, attributes: { ...state.attributes, friendly_name: `ProgressCove ${own}` } };
   }
-  const devices = { "device-1": { id: "device-1", name, name_by_user: nameByUser } };
-  return { states: prefixed, registry: { entities, devices } };
+  return published;
 }
 
 /** Home Assistant's websocket connection, as far as `subscribeMessage` goes: it keeps each

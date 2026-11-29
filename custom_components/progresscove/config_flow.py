@@ -68,6 +68,7 @@ from .const import (
     SUBENTRY_SENSOR,
     SUBENTRY_SWITCH,
 )
+from .migrate import MINOR_VERSION_NO_DEVICES
 from .names import display_name
 from .picker_tree import selectable_ids, tree_labels
 from .tree import Tree
@@ -208,6 +209,7 @@ class ProgressCoveConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the setup conversation."""
 
     VERSION = 1
+    MINOR_VERSION = MINOR_VERSION_NO_DEVICES
 
     def __init__(self) -> None:
         self._base_url: str = DEFAULT_BASE_URL
